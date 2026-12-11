@@ -23,16 +23,8 @@ import { useWeighInDue } from '../hooks/useWeighInDue'
 import { usePhotoUploads } from '../hooks/usePhotoUploads'
 import { addDays, parseLocalDate } from '../utils/date'
 import { MAX_PHOTOS } from '../utils/photos'
+import { MEAL_LABELS, MEAL_ORDER } from '../utils/meals'
 import type { Food, DailyGoal, MacroTotals, DiaryMeal, DiaryResponse, MealPhoto } from '../types'
-
-const MEAL_LABELS: Record<string, string> = {
-  breakfast: 'Breakfast',
-  lunch: 'Lunch',
-  dinner: 'Dinner',
-  snack: 'Snack',
-}
-
-const MEAL_ORDER = ['breakfast', 'lunch', 'dinner', 'snack']
 
 const EMPTY_TOTALS: MacroTotals = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 }
 const DEFAULT_GOALS: DailyGoal = { calories: 2000, protein: 150, carbs: 200, fat: 65, fiber: 30 }

@@ -6,6 +6,7 @@ import { getSummary } from '../api/metrics'
 import { deleteWeighIn, getWeighIns, logWeighIn } from '../api/weighIns'
 import { useSettings } from '../contexts/settings'
 import { useSheet } from '../hooks/useSheet'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { addDays, parseLocalDate, shortDate } from '../utils/date'
 import { useToday } from '../hooks/useToday'
 import { useAuth } from '../hooks/useAuth'
@@ -15,6 +16,7 @@ import { RANGE_DAYS, WEIGHT_SPANS, macroSplit, rangeStats } from '../utils/metri
 import type { CalorieRange, WeightSpan } from '../utils/metrics'
 import type { WeighIn } from '../types'
 import StatTiles from '../components/metrics/StatTiles'
+import WeekDays from '../components/metrics/WeekDays'
 import CalorieBars from '../components/metrics/CalorieBars'
 import MacroDonut from '../components/metrics/MacroDonut'
 import FastingSection from '../components/metrics/FastingSection'
@@ -71,6 +73,8 @@ export default function MetricsPage() {
   const today = useToday()
   // Signed out: calories and fasting are public, weight is not (and its API needs a token).
   const { loggedIn } = useAuth()
+  // Wide screens get the week broken out day by day (same breakpoint as the Diary's two columns).
+  const wide = useMediaQuery('(min-width: 900px)')
 
   // ── Calorie range (week / month ending on `end`) ─────────────────────────────
   const [range, setRangeState] = useState<CalorieRange>(() => readPref(RANGE_KEY, ['week', 'month'] as const, 'week'))
@@ -262,6 +266,7 @@ export default function MetricsPage() {
           ) : (
             <>
               <StatTiles stats={stats} />
+              {wide && range === 'week' && <WeekDays key={end} days={days} today={today} />}
               <CalorieBars days={days} prevDay={prevDay} today={today} selected={selectedDay} onSelect={setSelectedDay} />
               <MacroDonut split={split} />
               <FastingSection key={`${from}-${end}`} days={days} today={today} />
